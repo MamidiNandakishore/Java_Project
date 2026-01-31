@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Form</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        form {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #0d47a1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #0d47a1;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #90caf9;
+            font-size: 14px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #1976d2;
+            box-shadow: 0 0 6px rgba(25, 118, 210, 0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1e88e5, #1565c0);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #1565c0, #0d47a1);
+        }
+
+        .back-link {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .back-link a {
+            text-decoration: none;
+            color: #1565c0;
+            font-weight: 600;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<form th:action="@{/students/save}" th:object="${student}" method="post">
+
+    <h2 class="form-title">Student Form</h2>
+
+    <!-- Hidden ID (used for edit) -->
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Name</label>
+    <input type="text" th:field="*{name}" required />
+
+    <label>Branch</label>
+    <input type="text" th:field="*{branch}" required />
+
+    <label>Mobile</label>
+    <input type="number" th:field="*{mobNum}" required />
+
+    <button type="submit">Save</button>
+
+    <div class="back-link">
+        <a th:href="@{/students}">← Back to List</a>
+    </div>
+
+</form>
+
+</body>
+</html>
